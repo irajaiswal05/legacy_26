@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medal Events | Legacy '26</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --silky-white: #F7F3E6;
+      --nautical-navy: #17243F;
+      --soothing-lime: #DFF478;
+      --kawaii-blue: #788CE3;
+      --floral-blue: #92BAD5;
+      
+      --font-heading: 'Playfair Display', serif;
+      --font-body: 'Poppins', sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--nautical-navy);
+      color: var(--silky-white);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      font-size: 1.05rem;
+      overflow: hidden; 
+    }
+
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 1.5rem 8vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: rgba(247, 243, 230, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(23, 36, 63, 0.08);
+      z-index: 1000;
+    }
+
+    .logo {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--nautical-navy);
+      text-decoration: none;
+    }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    
+    .nav-links a {
+      text-decoration: none;
+      color: var(--nautical-navy);
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: color 0.3s ease;
+    }
+    
+    .nav-links a:hover { color: var(--kawaii-blue); }
+
+    .snap-container {
+      height: 100vh;
+      width: 100vw;
+      overflow-y: scroll;
+      scroll-snap-type: y proximity; 
+      scroll-behavior: smooth;
+    }
+
+    .sport-slide {
+      height: 100vh;
+      width: 100vw;
+      scroll-snap-align: start;
+      position: relative;
+      display: flex;
+      align-items: flex-end; 
+      justify-content: center;
+      padding-bottom: 3rem; 
+      background-size: cover;
+      background-position: center;
+      background-color: var(--nautical-navy);
+    }
+
+    .lower-third {
+      width: 90vw;
+      background: rgba(247, 243, 230, 0.40); 
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.4); 
+      border-radius: 24px;
+      padding: 2.5rem 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr 1fr; 
+      gap: 3rem;
+      align-items: center;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15); 
+      z-index: 2;
+    }
+
+    .lt-header {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .medal-tally {
+      display: inline-block;
+      background-color: var(--soothing-lime);
+      color: var(--nautical-navy);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      margin-bottom: 1rem;
+    }
+
+    .lower-third h2 {
+      font-family: var(--font-heading);
+      font-size: 3.5rem;
+      color: var(--nautical-navy); 
+      line-height: 1.1;
+    }
+
+    .lt-desc {
+      border-left: 1px solid rgba(23, 36, 63, 0.15); 
+      padding-left: 3rem;
+    }
+
+    .lower-third p {
+      color: rgba(23, 36, 63, 0.95); 
+      font-size: 1.05rem;
+      line-height: 1.6;
+      font-weight: 500;
+    }
+
+    .star-athletes {
+      border-left: 1px solid rgba(23, 36, 63, 0.15); 
+      padding-left: 3rem;
+    }
+
+    .star-athletes h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--nautical-navy);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .athlete-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .athlete-list li {
+      font-weight: 600;
+      display: flex;
+      flex-direction: column; 
+      color: var(--nautical-navy); 
+    }
+
+    .athlete-list span {
+      font-weight: 500;
+      color: var(--nautical-navy);
+      opacity: 0.8; 
+      font-size: 0.9rem;
+    }
+
+    .footer-wrapper {
+      scroll-snap-align: end; 
+      background-color: var(--nautical-navy);
+    }
+    
+    .site-footer {
+      border-top: 1px solid rgba(247, 243, 230, 0.1);
+      padding: 3rem 8vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.95rem;
+      color: var(--floral-blue);
+    }
+
+    #slide-boxing { background-image: linear-gradient(to bottom, rgba(0,0,0,0) 60%, rgba(0,0,0,0.4) 100%), url('images/boxing.png'); }
+    #slide-athletics { background-image: linear-gradient(to bottom, rgba(0,0,0,0) 60%, rgba(0,0,0,0.4) 100%), url('images/athletics.png'); }
+    #slide-weightlifting { background-image: linear-gradient(to bottom, rgba(0,0,0,0) 60%, rgba(0,0,0,0.4) 100%), url('images/weightlifting.png'); }
+    #slide-parasports { background-image: linear-gradient(to bottom, rgba(0,0,0,0) 60%, rgba(0,0,0,0.4) 100%), url('images/parasports.png'); }
+    #slide-judo { background-image: linear-gradient(to bottom, rgba(0,0,0,0) 60%, rgba(0,0,0,0.4) 100%), url('images/judo.png'); }
+
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">Legacy '26.</a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="overview.html">Overview</a></li>
+        <li><a href="sports.html">Sports</a></li>
+        <li><a href="index.html#quotes">Milestones</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="snap-container">
+    
+    <section class="sport-slide" id="slide-boxing">
+      <div class="lower-third">
+        <div class="lt-header">
+          <div class="medal-tally">10 Total Medals</div>
+          <h2>Boxing</h2>
+        </div>
+        <div class="lt-desc">
+          <p>An unprecedented display of power and strategy inside the ring. The boxing contingent led the national charge, securing seven gold medals and mathematically anchoring India's 4th place global rank.</p>
+        </div>
+        <div class="star-athletes">
+          <h4>Highlighted Medalists</h4>
+          <ul class="athlete-list">
+            <li>Preeti Pawar <span>Gold (Bantamweight)</span></li>
+            <li>Amit Panghal <span>Gold (Flyweight)</span></li>
+            <li>Nikhat Zareen <span>Silver (Light Flyweight)</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sport-slide" id="slide-athletics">
+      <div class="lower-third">
+        <div class="lt-header">
+          <div class="medal-tally">10 Total Medals</div>
+          <h2>Athletics</h2>
+        </div>
+        <div class="lt-desc">
+          <p>Track and field excellence on full display. The athletics squad delivered critical performances across throwing and jumping events, shattering multiple national records under pressure.</p>
+        </div>
+        <div class="star-athletes">
+          <h4>Highlighted Medalists</h4>
+          <ul class="athlete-list">
+            <li>Neeraj Chopra <span>Silver (Javelin)</span></li>
+            <li>Avinash Sable <span>Bronze (Steeplechase)</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sport-slide" id="slide-weightlifting">
+      <div class="lower-third">
+        <div class="lt-header">
+          <div class="medal-tally">8 Total Medals</div>
+          <h2>Weightlifting</h2>
+        </div>
+        <div class="lt-desc">
+          <p>A masterclass in raw strength and discipline. The heavy lifting events provided an early surge in momentum for the delegation during the opening week of the Games.</p>
+        </div>
+        <div class="star-athletes">
+          <h4>Highlighted Medalists</h4>
+          <ul class="athlete-list">
+            <li>Mirabai Chanu <span>Gold (49kg)</span></li>
+            <li>Jeremy Lalrinnunga <span>Silver (67kg)</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sport-slide" id="slide-parasports">
+      <div class="lower-third">
+        <div class="lt-header">
+          <div class="medal-tally">7 Total Medals</div>
+          <h2>Para-Sports</h2>
+        </div>
+        <div class="lt-desc">
+          <p>An inspiring showcase of resilience. The para-athletics and powerlifting events resulted in seven crucial podium finishes, marking one of the most successful inclusive campaigns in history.</p>
+        </div>
+        <div class="star-athletes">
+          <h4>Highlighted Medalists</h4>
+          <ul class="athlete-list">
+            <li>Soman Rana <span>Bronze (Shot Put)</span></li>
+            <li>Bhavina Patel <span>Gold (Table Tennis)</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sport-slide" id="slide-judo">
+      <div class="lower-third">
+        <div class="lt-header">
+          <div class="medal-tally">4 Total Medals</div>
+          <h2>Judo</h2>
+        </div>
+        <div class="lt-desc">
+          <p>The site of historic breakthroughs. The judo team authored a new chapter for Indian combat sports, securing the nation's first-ever Commonwealth gold medals on the mat.</p>
+        </div>
+        <div class="star-athletes">
+          <h4>Highlighted Medalists</h4>
+          <ul class="athlete-list">
+            <li>Asmita Dey <span>Gold (48kg Class)</span></li>
+            <li>Harsh Singh <span>Gold (60kg Class)</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-wrapper">
+      <footer class="site-footer">
+        <div>&copy; 2026 Legacy Campaign. Project by Ira Jaiswal.</div>
+        <div>Podium 39 • Glasgow 2026</div>
+      </footer>
+    </div>
+    
+  </main>
+
+</body>
+</html>

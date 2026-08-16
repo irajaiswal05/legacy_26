@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview | Legacy '26</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==================== GLOBAL STYLES ==================== */
+    :root {
+      --silky-white: #F7F3E6;
+      --nautical-navy: #17243F;
+      --soothing-lime: #DFF478;
+      --kawaii-blue: #788CE3;
+      --floral-blue: #92BAD5;
+      
+      --font-heading: 'Playfair Display', serif;
+      --font-body: 'Poppins', sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--nautical-navy);
+      color: var(--silky-white);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      font-size: 1.05rem;
+      overflow-x: hidden;
+    }
+
+    section { padding: 6rem 8vw; }
+
+    .section-label {
+      color: var(--soothing-lime);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-heading {
+      font-family: var(--font-heading);
+      font-size: clamp(2.5rem, 4vw, 3.8rem);
+      margin-bottom: 3rem;
+      font-weight: 600;
+      color: var(--silky-white);
+    }
+
+    /* ==================== SHARED HEADER  ==================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 1.5rem 8vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: rgba(247, 243, 230, 0.95); /* Silky White */
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(23, 36, 63, 0.08);
+      z-index: 1000;
+    }
+
+    .logo {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--nautical-navy);
+      text-decoration: none;
+    }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--nautical-navy);
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: color 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--kawaii-blue); }
+
+    /* ====================  TITLE SEQUENCE (HERO) ==================== */
+    .overview-hero {
+      min-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding-top: 10rem;
+      position: relative;
+    }
+
+    .overview-hero::before {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border: 1px solid rgba(120, 140, 227, 0.15);
+      border-radius: 50%;
+      z-index: -1;
+    }
+
+    .overview-hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(4rem, 8vw, 7rem);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .overview-hero h1 span {
+      color: var(--kawaii-blue);
+      font-style: italic;
+    }
+
+    .overview-hero p {
+      font-size: 1.2rem;
+      color: var(--floral-blue);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* ==================== DATA CONTAINER BASE ==================== */
+    .data-container {
+      background: rgba(247, 243, 230, 0.03);
+      border: 1px solid rgba(247, 243, 230, 0.1);
+      border-radius: 24px;
+      padding: 4rem;
+      margin-top: 2rem;
+    }
+
+    /* ====================  TIMELINE CSS ==================== */
+    .timeline-wrapper {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+      padding-left: 2rem;
+      border-left: 2px solid rgba(120, 140, 227, 0.3);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 3rem;
+    }
+
+    .timeline-item:last-child { margin-bottom: 0; }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2.45rem;
+      top: 0.3rem;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background-color: var(--kawaii-blue);
+      box-shadow: 0 0 10px var(--kawaii-blue);
+    }
+
+    .timeline-item.highlight::before {
+      background-color: var(--soothing-lime);
+      box-shadow: 0 0 10px var(--soothing-lime);
+    }
+
+    .timeline-date {
+      font-size: 0.9rem;
+      color: var(--soothing-lime);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-content h3 {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      color: var(--silky-white);
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-content p {
+      color: var(--floral-blue);
+      font-size: 1rem;
+    }
+
+    /* ==================== LEADERBOARD CHART CSS ================== */
+    .bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .bar-label {
+      width: 100px;
+      font-weight: 600;
+      color: var(--silky-white);
+      text-align: right;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 24px;
+      background: rgba(247, 243, 230, 0.05);
+      border-radius: 50px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 1rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--nautical-navy);
+    }
+
+    .bar-muted { background-color: var(--floral-blue); width: 0%; }
+    
+    .bar-highlight { 
+      background: linear-gradient(90deg, var(--kawaii-blue), var(--soothing-lime)); 
+      width: 0%; 
+    }
+
+    .bar-value {
+      width: 40px;
+      font-weight: 600;
+      color: var(--silky-white);
+    }
+
+    /* ====================  DEMOGRAPHICS CSS ==================== */
+    .demographics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .demo-card {
+      text-align: center;
+      padding: 2rem;
+      background: rgba(247, 243, 230, 0.02);
+      border-radius: 20px;
+    }
+
+    .donut-chart {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin: 0 auto 1.5rem auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Pure CSS Data Rings */
+    .donut-1 { background: conic-gradient(var(--kawaii-blue) 0% 55%, rgba(146, 186, 213, 0.2) 55% 100%); }
+    .donut-2 { background: conic-gradient(var(--soothing-lime) 0% 40%, rgba(146, 186, 213, 0.2) 40% 100%); }
+    .donut-3 { background: conic-gradient(var(--floral-blue) 0% 75%, rgba(146, 186, 213, 0.2) 75% 100%); }
+
+    .donut-hole {
+      width: 90px;
+      height: 90px;
+      background-color: var(--nautical-navy);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.1;
+    }
+
+    .donut-hole span {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      color: var(--silky-white);
+    }
+
+    .demo-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: var(--silky-white);
+    }
+
+    .demo-card p {
+      font-size: 0.9rem;
+      color: var(--floral-blue);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ==================== FOOTER ================== */
+    .site-footer {
+      border-top: 1px solid rgba(247, 243, 230, 0.1);
+      padding: 3rem 8vw;
+      margin-top: 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.95rem;
+      color: var(--floral-blue);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="site-header">
+    <a href="index.html" class="logo">Legacy '26.</a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="overview.html">Overview</a></li>
+        <li><a href="index.html#sports">Sports</a></li>
+        <li><a href="index.html#quotes">Milestones</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =================== TITLE SEQUENCE ==================== -->
+    <section class="overview-hero">
+      <div class="section-label" style="margin-bottom: 1.5rem;">Deep Dive Analysis</div>
+      <h1>The Anatomy of a <span>Victory</span></h1>
+      <p>Breaking down the timeline, the global metrics, and the human element behind India's 39-medal run.</p>
+    </section>
+
+    <!-- ==================== THE TIMELINE ==================== -->
+    <section id="timeline">
+      <p class="section-label">Chronology</p>
+      <h2 class="section-heading">Campaign Momentum</h2>
+      <div class="data-container">
+        
+        <div class="timeline-wrapper">
+          <div class="timeline-item">
+            <div class="timeline-date">Day 3</div>
+            <div class="timeline-content">
+              <h3>Weightlifting Breakthrough</h3>
+              <p>The campaign ignites as the heavyweight division secures three early medals, setting an aggressive tone for the delegation.</p>
+            </div>
+          </div>
+          
+          <div class="timeline-item">
+            <div class="timeline-date">Day 7</div>
+            <div class="timeline-content">
+              <h3>Historic Judo Gold</h3>
+              <p>Asmita Dey and Harsh Singh shatter expectations, claiming India's first-ever Commonwealth gold medals on the mat.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item highlight">
+            <div class="timeline-date">Day 10</div>
+            <div class="timeline-content">
+              <h3>The Boxing Sweep</h3>
+              <p>An unprecedented display of dominance in the ring locks in 7 gold medals, mathematically securing the 4th global rank.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== GLOBAL STAGE ==================== -->
+    <section id="global-stage">
+      <p class="section-label">Global Context</p>
+      <h2 class="section-heading">The Leaderboard</h2>
+      <div class="data-container">
+        
+        <div class="bar-chart">
+          <!-- Australia -->
+          <div class="bar-row">
+            <div class="bar-label">Australia</div>
+            <div class="bar-track">
+              <!-- Inline style to set CSS width for chart -->
+              <div class="bar-fill bar-muted" style="width: 100%;"></div>
+            </div>
+            <div class="bar-value">178</div>
+          </div>
+          
+          <!-- England -->
+          <div class="bar-row">
+            <div class="bar-label">England</div>
+            <div class="bar-track">
+              <div class="bar-fill bar-muted" style="width: 90%;"></div>
+            </div>
+            <div class="bar-value">160</div>
+          </div>
+
+          <!-- Canada -->
+          <div class="bar-row">
+            <div class="bar-label">Canada</div>
+            <div class="bar-track">
+              <div class="bar-fill bar-muted" style="width: 52%;"></div>
+            </div>
+            <div class="bar-value">92</div>
+          </div>
+
+          <!-- India -->
+          <div class="bar-row">
+            <div class="bar-label" style="color: var(--kawaii-blue);">India</div>
+            <div class="bar-track">
+              <!-- India gets the gradient highlight -->
+              <div class="bar-fill bar-highlight" style="width: 22%;"></div>
+            </div>
+            <div class="bar-value" style="color: var(--soothing-lime);">39</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== SQUAD DEMOGRAPHICS ==================== -->
+    <section id="demographics">
+      <p class="section-label">The Delegation</p>
+      <h2 class="section-heading">Squad Demographics</h2>
+      <div class="data-container">
+        
+        <div class="demographics-grid">
+          <div class="demo-card">
+            <div class="donut-chart donut-1">
+              <div class="donut-hole">
+                <span>55%</span>
+              </div>
+            </div>
+            <h3>Male Athletes</h3>
+            <p>Gender Distribution</p>
+          </div>
+
+          <div class="demo-card">
+            <div class="donut-chart donut-2">
+              <div class="donut-hole">
+                <span style="color: var(--soothing-lime);">40%</span>
+              </div>
+            </div>
+            <h3>Debutants</h3>
+            <p>First-time Medalists</p>
+          </div>
+
+          <div class="demo-card">
+            <div class="donut-chart donut-3">
+              <div class="donut-hole">
+                <span>24</span>
+              </div>
+            </div>
+            <h3>Average Age</h3>
+            <p>Overall Squad</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div>&copy; 2026 Legacy Campaign. Project by Ira Jaiswal.</div>
+    <div>Podium 39 • Glasgow 2026</div>
+  </footer>
+
+</body>
+</html>

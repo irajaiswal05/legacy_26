@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Legacy '26 | India at CWG 2026</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --silky-white: #F7F3E6;
+      --nautical-navy: #17243F;
+      --soothing-lime: #DFF478;
+      --kawaii-blue: #788CE3;
+      --floral-blue: #92BAD5;
+      
+      --font-heading: 'Playfair Display', serif;
+      --font-body: 'Poppins', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--silky-white);
+      color: var(--nautical-navy);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      font-size: 1.05rem;
+      overflow-x: hidden;
+    }
+
+    section {
+      padding: 6rem 8vw;
+    }
+
+    .section-label {
+      color: var(--kawaii-blue);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .dark-section .section-label {
+      color: var(--soothing-lime);
+    }
+
+    .section-heading {
+      font-family: var(--font-heading);
+      font-size: clamp(2.5rem, 4vw, 3.8rem);
+      margin-bottom: 2rem;
+      font-weight: 600;
+    }
+
+    /* ==================== NAVIGATION ==================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 1.5rem 8vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: rgba(247, 243, 230, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(23, 36, 63, 0.08);
+      z-index: 1000;
+    }
+
+    .logo {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--nautical-navy);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--nautical-navy);
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--kawaii-blue);
+    }
+
+    /* ==================== HERO SECTION ==================== */
+    .hero-section {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      align-items: center;
+      gap: 4rem;
+      padding-top: 8rem;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background-color: var(--kawaii-blue);
+      color: var(--silky-white);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding: 0.5rem 1.4rem;
+      border-radius: 50px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: clamp(3.8rem, 6vw, 6.8rem);
+      line-height: 1.08;
+      margin-bottom: 1.5rem;
+      color: var(--nautical-navy);
+    }
+
+    .hero-title span {
+      color: var(--kawaii-blue);
+    }
+
+    .hero-description {
+      font-size: 1.15rem;
+      color: var(--nautical-navy);
+      opacity: 0.85;
+      margin-bottom: 2.5rem;
+      max-width: 540px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      background-color: var(--nautical-navy);
+      color: var(--soothing-lime);
+      text-decoration: none;
+      padding: 1rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .hero-cta:hover {
+      background-color: var(--kawaii-blue);
+      color: var(--silky-white);
+      transform: translateY(-2px);
+    }
+
+    .illustration-frame {
+      width: 100%;
+      height: 420px;
+      background-color: rgba(146, 186, 213, 0.1);
+      border: none;
+      border-radius: 32px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .illustration-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ==================== PROLOGUE ==================== */
+    .prologue-section {
+      padding-top: 2rem;
+      padding-bottom: 6rem;
+    }
+
+    .prologue-header {
+      max-width: 850px;
+      margin-bottom: 3rem;
+    }
+
+    .prologue-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .prologue-body {
+      font-size: 1.1rem;
+      color: rgba(23, 36, 63, 0.85);
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .prologue-image-frame {
+      width: 100%;
+      height: 360px;
+      background-color: rgba(120, 140, 227, 0.15);
+      border: none;
+      border-radius: 32px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .prologue-image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ==================== OVERVIEW SECTION ==================== */
+    .overview-section {
+      background-color: var(--nautical-navy);
+      color: var(--silky-white);
+      border-radius: 40px;
+      margin: 2rem 4vw;
+    }
+
+    .stats-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .stat-card {
+      background: rgba(247, 243, 230, 0.05);
+      border: 1px solid rgba(247, 243, 230, 0.1);
+      border-radius: 24px;
+      padding: 2.5rem;
+    }
+
+    .stat-card .number {
+      font-family: var(--font-heading);
+      font-size: 4.5rem;
+      color: var(--soothing-lime);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-card .label {
+      font-size: 1.05rem;
+      color: var(--floral-blue);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .chart-card {
+      grid-column: span 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(247, 243, 230, 0.05);
+      border: 1px solid rgba(247, 243, 230, 0.1);
+      border-radius: 24px;
+      padding: 2.5rem 4rem;
+      margin-top: 1rem;
+    }
+
+    .donut-visual {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: conic-gradient(
+        var(--soothing-lime) 0% 33%, 
+        var(--silky-white) 33% 77%, 
+        var(--floral-blue) 77% 100%
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .donut-inner {
+      width: 95px;
+      height: 95px;
+      background-color: var(--nautical-navy);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-size: 2rem;
+    }
+
+    .legend-list {
+      display: flex;
+      gap: 3rem;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 1.15rem;
+    }
+
+    .dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+    }
+
+    /* ==================== BENTO SPORTS SECTION ==================== */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .bento-card {
+      border-radius: 24px;
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 280px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 1px solid transparent;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(23, 36, 63, 0.1);
+    }
+
+    .bento-card .count {
+      font-family: var(--font-heading);
+      font-size: 4rem;
+      line-height: 1;
+    }
+
+    .bento-card h3 {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      margin-top: 1rem;
+      font-weight: 600;
+    }
+
+    .bento-card p {
+      font-size: 1rem;
+      opacity: 0.85;
+      font-weight: 500;
+      margin-top: 0.5rem;
+    }
+
+    .bg-navy { background-color: var(--nautical-navy); color: var(--silky-white); grid-column: span 2; }
+    .bg-navy .count { color: var(--soothing-lime); }
+    
+    .bg-tint-floral { background-color: rgba(146, 186, 213, 0.2); border-color: rgba(146, 186, 213, 0.4); }
+    .bg-tint-floral .count { color: var(--nautical-navy); }
+
+    .bg-tint-kawaii { background-color: rgba(120, 140, 227, 0.15); border-color: rgba(120, 140, 227, 0.3); }
+    .bg-tint-kawaii .count { color: var(--kawaii-blue); }
+
+    .bg-tint-lime { background-color: rgba(223, 244, 120, 0.3); border-color: rgba(223, 244, 120, 0.5); }
+    .bg-tint-lime .count { color: var(--nautical-navy); }
+
+    .bg-kawaii { background-color: var(--kawaii-blue); color: var(--silky-white); }
+    .bg-kawaii .count { color: var(--soothing-lime); }
+
+    /* ==================== STORYBOARD QUOTES SECTION ==================== */
+    .storyboard-section {
+      background-color: var(--nautical-navy);
+      color: var(--silky-white);
+      border-radius: 40px;
+      margin: 6rem 4vw;
+      padding: 8rem 6vw;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .storyboard-section::before {
+      content: '"';
+      position: absolute;
+      top: -20px;
+      left: 40px;
+      font-family: var(--font-heading);
+      font-size: 30rem;
+      color: rgba(247, 243, 230, 0.03);
+      line-height: 1;
+    }
+
+    .quote-block {
+      max-width: 900px;
+      margin: 0 auto 6rem auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .quote-block:last-child {
+      margin-bottom: 0;
+      text-align: right;
+    }
+
+    .quote-text {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.3;
+      font-style: italic;
+      margin-bottom: 1.5rem;
+      color: var(--silky-white);
+    }
+
+    .quote-text span {
+      color: var(--soothing-lime);
+    }
+
+    .quote-author {
+      font-size: 1.1rem;
+      color: var(--kawaii-blue);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 600;
+    }
+
+    .quote-author span {
+      color: var(--floral-blue);
+      font-weight: 400;
+      letter-spacing: 1px;
+      display: block;
+      margin-top: 0.3rem;
+    }
+
+    /* ==================== ATHLETE SPOTLIGHT SECTION ==================== */
+    .spotlight-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .athlete-card {
+      background-color: rgba(247, 243, 230, 0.6);
+      border: 1px solid rgba(23, 36, 63, 0.08);
+      border-radius: 24px;
+      padding: 3rem 1.5rem;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .athlete-card:hover {
+      background-color: #fff;
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(120, 140, 227, 0.15);
+      border-color: var(--kawaii-blue);
+    }
+
+    .avatar-placeholder {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background-color: var(--kawaii-blue);
+      margin: 0 auto 1.5rem auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--silky-white);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .athlete-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .athlete-card p {
+      font-size: 1rem;
+      color: var(--floral-blue);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+    }
+
+    .athlete-card .medal-badge {
+      display: inline-block;
+      background-color: var(--nautical-navy);
+      color: var(--soothing-lime);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.5rem 1.4rem;
+      border-radius: 50px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    /* ==================== CONTACT ==================== */
+    .contact-section {
+      background-color: var(--nautical-navy);
+      color: var(--silky-white);
+      border-radius: 40px 40px 0 0;
+      padding-bottom: 4rem;
+    }
+
+    .contact-form {
+      max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 1.2rem 1.5rem;
+      background: rgba(247, 243, 230, 0.05);
+      border: 1px solid rgba(247, 243, 230, 0.15);
+      border-radius: 12px;
+      color: var(--silky-white);
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      outline: none;
+    }
+
+    .form-group input:focus, .form-group textarea:focus {
+      border-color: var(--soothing-lime);
+    }
+
+    .submit-btn {
+      align-self: flex-start;
+      background-color: var(--soothing-lime);
+      color: var(--nautical-navy);
+      border: none;
+      padding: 1.2rem 2.8rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      background-color: var(--silky-white);
+    }
+
+    .site-footer {
+      border-top: 1px solid rgba(247, 243, 230, 0.1);
+      padding-top: 2.5rem;
+      margin-top: 5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.95rem;
+      color: var(--floral-blue);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="site-header">
+    <a href="#" class="logo">Legacy '26.</a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="overview.html">Overview</a></li>
+        <li><a href="sports.html">Sports</a></li>
+        <li><a href="#quotes">Milestones</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="hero-section">
+      <div>
+        <span class="hero-tag">Official Digital Archive</span>
+        <h1 class="hero-title">Legacy <span>'26</span></h1>
+        <p class="hero-description">
+          A digital documentary chronicling India’s 39-medal triumph at the 2026 Commonwealth Games in Glasgow. Built to preserve the records, key performances, and landmark victories.
+        </p>
+        <a href="#prologue" class="hero-cta">Explore the Story</a>
+      </div>
+      
+      <div class="illustration-frame">
+        <img src="images/hero.png" alt="India in Commonwealth 2026 Team Artwork">
+      </div>
+    </section>
+
+    <!-- ==================== PROLOGUE ==================== -->
+    <section id="prologue" class="prologue-section">
+      <div class="prologue-header">
+        <p class="section-label">Campaign Context</p>
+        <h2 class="section-heading">A Benchmark in Global Sports</h2>
+      </div>
+
+      <div class="prologue-grid">
+        <div class="prologue-body">
+          <p>The 2026 Commonwealth Games served as a defining milestone for Indian athletics. Competing against premier international squads, the national delegation delivered a highly focused campaign across combat sports, field disciplines, and strength events.</p>
+          <p>By capturing 39 total medals, India secured 4th position on the global leaderboard—establishing technical superiority in Boxing and achieving historic breakthroughs in Judo and Para-athletics.</p>
+        </div>
+        <div class="prologue-image-frame">
+          <img src="images/medal.png" alt="Global Sports Benchmark Gold Medal">
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== OVERVIEW SECTION ==================== -->
+    <section id="overview" class="overview-section dark-section">
+      <p class="section-label">Campaign Performance</p>
+      <h2 class="section-heading">Global Overview</h2>
+
+      <div class="stats-container">
+        <div class="stat-card">
+          <div class="number">4th</div>
+          <div class="label">Global Rank</div>
+        </div>
+        <div class="stat-card">
+          <div class="number">39</div>
+          <div class="label">Total Medals</div>
+        </div>
+        <div class="stat-card">
+          <div class="number">5</div>
+          <div class="label">Core Disciplines</div>
+        </div>
+
+        <div class="chart-card">
+          <div class="donut-visual">
+            <div class="donut-inner">39</div>
+          </div>
+          <div class="legend-list" id="legendContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BENTO SPORTS SECTION ==================== -->
+    <section id="sports">
+      <p class="section-label">Categorized Breakdown</p>
+      <h2 class="section-heading">Medal Events</h2>
+      <div class="bento-grid" id="bentoContainer"></div>
+    </section>
+
+    <!-- ==================== STORYBOARD QUOTES SECTION ==================== -->
+    <section id="quotes" class="storyboard-section dark-section">
+      
+      <div class="quote-block">
+        <p class="quote-text">"We stepped into the ring to execute a strategy built over four years. Every bout was about <span>absolute dominance.</span>"</p>
+        <div class="quote-author">Preeti Pawar <span>Boxing Gold Medalist</span></div>
+      </div>
+
+      <div class="quote-block">
+        <p class="quote-text">"Securing India's first Commonwealth gold in Judo wasn't just a personal win—it <span>opened the door</span> for the next generation."</p>
+        <div class="quote-author">Asmita Dey <span>Judo Gold Medalist</span></div>
+      </div>
+
+    </section>
+
+    <!-- ==================== ATHLETE SPOTLIGHT SECTION ==================== -->
+    <section id="spotlight">
+      <p class="section-label">Featured Medalists</p>
+      <h2 class="section-heading">Athlete Spotlight</h2>
+
+      <div class="spotlight-wrapper">
+        <div class="athlete-card">
+          <div class="avatar-placeholder">Vector</div>
+          <h3>Preeti Pawar</h3>
+          <p>Boxing • Bantamweight</p>
+          <div class="medal-badge">Gold Medalist</div>
+        </div>
+        <div class="athlete-card">
+          <div class="avatar-placeholder" style="background-color: var(--floral-blue); color: var(--nautical-navy);">Vector</div>
+          <h3>Neeraj Chopra</h3>
+          <p>Athletics • Javelin</p>
+          <div class="medal-badge">Silver Medalist</div>
+        </div>
+        <div class="athlete-card">
+          <div class="avatar-placeholder" style="background-color: var(--nautical-navy);">Vector</div>
+          <h3>Asmita Dey</h3>
+          <p>Judo • 48kg Class</p>
+          <div class="medal-badge">Gold Medalist</div>
+        </div>
+        <div class="athlete-card">
+          <div class="avatar-placeholder" style="background-color: var(--soothing-lime); color: var(--nautical-navy);">Vector</div>
+          <h3>Soman Rana</h3>
+          <p>Para-Sports • Shot Put</p>
+          <div class="medal-badge">Bronze Medalist</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section id="contact" class="contact-section dark-section">
+      <p class="section-label">Get In Touch</p>
+      <h2 class="section-heading">Contact</h2>
+
+      <form class="contact-form" onsubmit="event.preventDefault();">
+        <div class="form-group">
+          <input type="text" placeholder="Your Name or Organization" required>
+        </div>
+        <div class="form-group">
+          <input type="email" placeholder="Email Address" required>
+        </div>
+        <div class="form-group">
+          <textarea rows="4" placeholder="Your message..." required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Send Message</button>
+      </form>
+
+      <footer class="site-footer">
+        <div>&copy; 2026 Legacy Campaign. Project by Ira Jaiswal.</div>
+        <div>Podium 39 • Glasgow 2026</div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    const medalStats = [
+      { type: 'Gold', count: 13, color: '#DFF478' },
+      { type: 'Silver', count: 17, color: '#F7F3E6' },
+      { type: 'Bronze', count: 9, color: '#92BAD5' }
+    ];
+
+    const sportsData = [
+      { name: 'Boxing', count: 10, detail: '7 Gold Medals • 10 Total Podiums', classTheme: 'bg-navy' },
+      { name: 'Athletics', count: 10, detail: '10 Medals across Track & Field', classTheme: 'bg-tint-floral' },
+      { name: 'Weightlifting', count: 8, detail: '8 Medals in Heavyweight Divisions', classTheme: 'bg-tint-kawaii' },
+      { name: 'Para-Sports', count: 7, detail: '7 Medals in Para-Athletics & Powerlifting', classTheme: 'bg-tint-lime' },
+      { name: 'Judo', count: 4, detail: '4 Medals featuring 2 Historic Gold Firsts', classTheme: 'bg-kawaii' }
+    ];
+
+    const legendContainer = document.getElementById('legendContainer');
+    medalStats.forEach(item => {
+      legendContainer.innerHTML += `
+        <div class="legend-item">
+          <span class="dot" style="background-color: ${item.color}"></span>
+          <span><strong>${item.count}</strong> ${item.type}</span>
+        </div>
+      `;
+    });
+
+    const bentoContainer = document.getElementById('bentoContainer');
+    sportsData.forEach(sport => {
+      bentoContainer.innerHTML += `
+        <div class="bento-card ${sport.classTheme}">
+          <div class="count">${sport.count}</div>
+          <div>
+            <h3>${sport.name}</h3>
+            <p>${sport.detail}</p>
+          </div>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>
