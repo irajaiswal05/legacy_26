@@ -64,7 +64,6 @@
       font-weight: 600;
     }
 
-    /* ==================== NAVIGATION ==================== */
     .site-header {
       position: fixed;
       top: 0;
@@ -108,7 +107,6 @@
       color: var(--kawaii-blue);
     }
 
-    /* ==================== HERO SECTION ==================== */
     .hero-section {
       min-height: 100vh;
       display: grid;
@@ -187,7 +185,6 @@
       display: block;
     }
 
-    /* ==================== PROLOGUE ==================== */
     .prologue-section {
       padding-top: 2rem;
       padding-bottom: 6rem;
@@ -230,7 +227,6 @@
       display: block;
     }
 
-    /* ==================== OVERVIEW SECTION ==================== */
     .overview-section {
       background-color: var(--nautical-navy);
       color: var(--silky-white);
@@ -323,7 +319,6 @@
       border-radius: 50%;
     }
 
-    /* ==================== BENTO SPORTS SECTION ==================== */
     .bento-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -382,7 +377,6 @@
     .bg-kawaii { background-color: var(--kawaii-blue); color: var(--silky-white); }
     .bg-kawaii .count { color: var(--soothing-lime); }
 
-    /* ==================== STORYBOARD QUOTES SECTION ==================== */
     .storyboard-section {
       background-color: var(--nautical-navy);
       color: var(--silky-white);
@@ -445,7 +439,6 @@
       margin-top: 0.3rem;
     }
 
-    /* ==================== ATHLETE SPOTLIGHT SECTION ==================== */
     .spotlight-wrapper {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -478,10 +471,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--silky-white);
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
+      overflow: hidden;
+    }
+
+    .avatar-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .athlete-card h3 {
@@ -511,7 +508,6 @@
       letter-spacing: 1.5px;
     }
 
-    /* ==================== CONTACT ==================== */
     .contact-section {
       background-color: var(--nautical-navy);
       color: var(--silky-white);
@@ -574,7 +570,6 @@
 </head>
 <body>
 
-  <!-- ==================== HEADER ==================== -->
   <header class="site-header">
     <a href="#" class="logo">Legacy '26.</a>
     <nav>
@@ -589,7 +584,6 @@
   </header>
 
   <main>
-    <!-- ==================== HERO SECTION ==================== -->
     <section id="home" class="hero-section">
       <div>
         <span class="hero-tag">Official Digital Archive</span>
@@ -605,7 +599,6 @@
       </div>
     </section>
 
-    <!-- ==================== PROLOGUE ==================== -->
     <section id="prologue" class="prologue-section">
       <div class="prologue-header">
         <p class="section-label">Campaign Context</p>
@@ -623,7 +616,6 @@
       </div>
     </section>
 
-    <!-- ==================== OVERVIEW SECTION ==================== -->
     <section id="overview" class="overview-section dark-section">
       <p class="section-label">Campaign Performance</p>
       <h2 class="section-heading">Global Overview</h2>
@@ -651,14 +643,12 @@
       </div>
     </section>
 
-    <!-- ==================== BENTO SPORTS SECTION ==================== -->
     <section id="sports">
       <p class="section-label">Categorized Breakdown</p>
       <h2 class="section-heading">Medal Events</h2>
       <div class="bento-grid" id="bentoContainer"></div>
     </section>
 
-    <!-- ==================== STORYBOARD QUOTES SECTION ==================== -->
     <section id="quotes" class="storyboard-section dark-section">
       
       <div class="quote-block">
@@ -673,32 +663,39 @@
 
     </section>
 
-    <!-- ==================== ATHLETE SPOTLIGHT SECTION ==================== -->
     <section id="spotlight">
       <p class="section-label">Featured Medalists</p>
       <h2 class="section-heading">Athlete Spotlight</h2>
 
       <div class="spotlight-wrapper">
         <div class="athlete-card">
-          <div class="avatar-placeholder">Vector</div>
+          <div class="avatar-placeholder">
+            <img src="images/preeti.jpg" alt="Preeti Pawar">
+          </div>
           <h3>Preeti Pawar</h3>
           <p>Boxing • Bantamweight</p>
           <div class="medal-badge">Gold Medalist</div>
         </div>
         <div class="athlete-card">
-          <div class="avatar-placeholder" style="background-color: var(--floral-blue); color: var(--nautical-navy);">Vector</div>
+          <div class="avatar-placeholder">
+            <img src="images/neeraj.jpg" alt="Neeraj Chopra">
+          </div>
           <h3>Neeraj Chopra</h3>
           <p>Athletics • Javelin</p>
           <div class="medal-badge">Silver Medalist</div>
         </div>
         <div class="athlete-card">
-          <div class="avatar-placeholder" style="background-color: var(--nautical-navy);">Vector</div>
+          <div class="avatar-placeholder">
+            <img src="images/asmita.jpg" alt="Asmita Dey">
+          </div>
           <h3>Asmita Dey</h3>
           <p>Judo • 48kg Class</p>
           <div class="medal-badge">Gold Medalist</div>
         </div>
         <div class="athlete-card">
-          <div class="avatar-placeholder" style="background-color: var(--soothing-lime); color: var(--nautical-navy);">Vector</div>
+          <div class="avatar-placeholder">
+            <img src="images/soman.jpg" alt="Soman Rana">
+          </div>
           <h3>Soman Rana</h3>
           <p>Para-Sports • Shot Put</p>
           <div class="medal-badge">Bronze Medalist</div>
@@ -706,7 +703,6 @@
       </div>
     </section>
 
-    <!-- ==================== CONTACT ==================== -->
     <section id="contact" class="contact-section dark-section">
       <p class="section-label">Get In Touch</p>
       <h2 class="section-heading">Contact</h2>
@@ -731,7 +727,6 @@
     </section>
   </main>
 
-  <!-- ==================== JAVASCRIPT ==================== -->
   <script>
     const medalStats = [
       { type: 'Gold', count: 13, color: '#DFF478' },
