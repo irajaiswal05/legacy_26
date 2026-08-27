@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Milestones | Legacy '26</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --silky-white: #F7F3E6;
+      --nautical-navy: #17243F;
+      --soothing-lime: #DFF478;
+      --kawaii-blue: #788CE3;
+      --floral-blue: #92BAD5;
+      --gold: #FFD700;
+      --silver: #C0C0C0;
+      --bronze: #CD7F32;
+      --font-heading: 'Playfair Display', serif;
+      --font-body: 'Poppins', sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--nautical-navy);
+      color: var(--silky-white);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      font-size: 1.05rem;
+      overflow-x: hidden;
+    }
+
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 1.5rem 8vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: rgba(247, 243, 230, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(23, 36, 63, 0.08);
+      z-index: 1000;
+    }
+
+    .logo {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--nautical-navy);
+      text-decoration: none;
+    }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    
+    .nav-links a {
+      text-decoration: none;
+      color: var(--nautical-navy);
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: color 0.3s ease;
+    }
+    
+    .nav-links a:hover { color: var(--kawaii-blue); }
+
+    .page-hero {
+      padding: 12rem 8vw 4rem 8vw;
+      text-align: center;
+    }
+
+    .page-hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(3.5rem, 5vw, 4.5rem);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .thread-container {
+      position: relative;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 2rem 8rem 2rem;
+    }
+
+    .center-track {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 100%;
+      background: rgba(120, 140, 227, 0.15); 
+      border-radius: 4px;
+      z-index: 1;
+    }
+
+    .center-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 0%; 
+      background: var(--soothing-lime);
+      box-shadow: 0 0 15px var(--soothing-lime), 0 0 30px var(--kawaii-blue);
+      border-radius: 4px;
+      transition: height 0.1s ease-out;
+    }
+
+    .node-row {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem; 
+      position: relative;
+      width: 50%;
+      margin-bottom: 7rem;
+      z-index: 2;
+    }
+
+    .node-row.left {
+      left: 0;
+      flex-direction: row;
+      justify-content: flex-end;
+      padding-right: 5rem;
+    }
+
+    .node-row.right {
+      left: 50%;
+      flex-direction: row;
+      justify-content: flex-start;
+      padding-left: 5rem;
+    }
+
+    .node-row::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 5rem;
+      height: 2px;
+      background: rgba(120, 140, 227, 0.3);
+      transition: background 0.6s ease;
+    }
+
+    .node-row.left::before { right: 0; }
+    .node-row.right::before { left: 0; }
+
+    .node-row.active::before {
+      background: var(--soothing-lime);
+      box-shadow: 0 0 10px var(--soothing-lime);
+    }
+
+    .portrait-wrapper {
+      position: relative;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      border: 4px solid rgba(120, 140, 227, 0.3);
+      overflow: hidden;
+      flex-shrink: 0;
+      background-color: var(--nautical-navy);
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .node-row.active .portrait-wrapper {
+      border-color: var(--soothing-lime);
+      box-shadow: 0 0 25px rgba(223, 244, 120, 0.4);
+      transform: scale(1.05);
+    }
+
+    .portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) brightness(0.6) contrast(1.2) sepia(0.2) hue-rotate(180deg);
+      transition: filter 0.8s ease;
+    }
+
+    .node-row.active .portrait-img {
+      filter: grayscale(0%) brightness(1) contrast(1) sepia(0) hue-rotate(0deg);
+    }
+
+    .node-details {
+      opacity: 0.3;
+      transform: translateY(15px);
+      transition: all 0.6s ease;
+      flex: 1;
+    }
+
+    .node-row.left .node-details { text-align: right; }
+    .node-row.right .node-details { text-align: left; }
+
+    .node-row.active .node-details {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .node-number {
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      color: rgba(120, 140, 227, 0.5);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      letter-spacing: 1px;
+    }
+
+    .node-details h3 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.4rem, 2vw, 1.8rem);
+      color: var(--silky-white);
+      line-height: 1.2;
+      margin-bottom: 0.3rem;
+      word-break: break-word;
+    }
+
+    .node-details h4 {
+      font-size: 0.85rem;
+      color: var(--floral-blue);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .medal-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .node-row.left .medal-tag { justify-content: flex-end; }
+    .node-row.right .medal-tag { justify-content: flex-start; }
+
+    .medal-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+    
+    .medal-tag.gold { color: var(--gold); }
+    .medal-tag.gold .medal-dot { background-color: var(--gold); box-shadow: 0 0 10px var(--gold); }
+    
+    .medal-tag.silver { color: var(--silver); }
+    .medal-tag.silver .medal-dot { background-color: var(--silver); box-shadow: 0 0 10px var(--silver); }
+    
+    .medal-tag.bronze { color: var(--bronze); }
+    .medal-tag.bronze .medal-dot { background-color: var(--bronze); box-shadow: 0 0 10px var(--bronze); }
+
+    .site-footer {
+      border-top: 1px solid rgba(247, 243, 230, 0.1);
+      padding: 3rem 8vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.95rem;
+      color: var(--floral-blue);
+      position: relative;
+      z-index: 10;
+      background: var(--nautical-navy);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">Legacy '26.</a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="overview.html">Overview</a></li>
+        <li><a href="sports.html">Sports</a></li>
+        <li><a href="milestones.html">Milestones</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <h1>Path to Glory</h1>
+      <p style="color: var(--floral-blue);">A chronological visualization connecting all 39 moments of podium glory.</p>
+    </section>
+
+    <section class="thread-container" id="timeline">
+      <div class="center-track">
+        <div class="center-fill" id="scroll-fill"></div>
+      </div>
+      <div id="nodes-container"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>&copy; 2026 Legacy Campaign. Project by Ira Jaiswal.</div>
+    <div>Podium 39 • Glasgow 2026</div>
+  </footer>
+
+  <script>
+    const athletesData = [
+      { id: 1, color: 'gold', medalText: 'Gold Medal', sport: 'Weightlifting', athlete: 'Mirabai Chanu', img: 'images/Mirabai.jpg' },
+      { id: 2, color: 'silver', medalText: 'Silver Medal', sport: 'Weightlifting', athlete: 'Jeremy Lalrinnunga', img: 'images/Jeremy.avif' },
+      { id: 3, color: 'gold', medalText: 'Gold Medal', sport: 'Judo', athlete: 'Asmita Dey', img: 'images/asmita.jpg' },
+      { id: 4, color: 'gold', medalText: 'Gold Medal', sport: 'Judo', athlete: 'Harsh Singh', img: 'images/harsh.webp' },
+      { id: 5, color: 'silver', medalText: 'Silver Medal', sport: 'Athletics', athlete: 'Neeraj Chopra', img: 'images/neeraj.jpg' },
+      { id: 6, color: 'bronze', medalText: 'Bronze Medal', sport: 'Athletics', athlete: 'Avinash Sable', img: 'images/Avinash.jpg' },
+      { id: 7, color: 'gold', medalText: 'Gold Medal', sport: 'Boxing', athlete: 'Preeti Pawar', img: 'images/preeti.jpg' },
+      { id: 8, color: 'gold', medalText: 'Gold Medal', sport: 'Boxing', athlete: 'Amit Panghal', img: 'images/Amit.jpg' },
+      { id: 9, color: 'silver', medalText: 'Silver Medal', sport: 'Boxing', athlete: 'Nikhat Zareen', img: 'images/Nikhat.webp' },
+      { id: 10, color: 'bronze', medalText: 'Bronze Medal', sport: 'Para-Sports', athlete: 'Soman Rana', img: 'images/soman.jpg' },
+      { id: 11, color: 'gold', medalText: 'Gold Medal', sport: 'Para-Sports', athlete: 'Bhavina Patel', img: 'images/Bhavina.jpg' },
+      { id: 12, color: 'gold', medalText: 'Gold Medal', sport: 'Badminton', athlete: 'Lakshya Sen', img: 'images/lakshya.jpg' },
+      { id: 13, color: 'silver', medalText: 'Silver Medal', sport: 'Badminton', athlete: 'P.V. Sindhu', img: 'images/P.V.Sindhu.avif' },
+      { id: 14, color: 'gold', medalText: 'Gold Medal', sport: 'Badminton', athlete: 'Satwik & Chirag', img: 'images/Satwiksairaj Rankireddy_Chirag Shetty.webp' },
+      { id: 15, color: 'bronze', medalText: 'Bronze Medal', sport: 'Table Tennis', athlete: 'Sharath Kamal', img: 'images/sharath.jpg' },
+      { id: 16, color: 'silver', medalText: 'Silver Medal', sport: 'Table Tennis', athlete: 'Manika Batra', img: 'images/Manika.avif' },
+      { id: 17, color: 'gold', medalText: 'Gold Medal', sport: 'Wrestling', athlete: 'Vinesh Phogat', img: 'images/vinesh.jpg' },
+      { id: 18, color: 'gold', medalText: 'Gold Medal', sport: 'Wrestling', athlete: 'Ravi Kumar Dahiya', img: 'images/ravi.jpg' },
+      { id: 19, color: 'silver', medalText: 'Silver Medal', sport: 'Wrestling', athlete: 'Bajrang Punia', img: 'images/bajrang.webp' },
+      { id: 20, color: 'gold', medalText: 'Gold Medal', sport: 'Wrestling', athlete: 'Antim Panghal', img: 'images/Antim.jpg' },
+      { id: 21, color: 'gold', medalText: 'Gold Medal', sport: 'Wrestling', athlete: 'Aman Sehrawat', img: 'images/aman.jpg' },
+      { id: 22, color: 'bronze', medalText: 'Bronze Medal', sport: 'Squash', athlete: 'Saurav Ghosal', img: 'images/saurav.jpg' },
+      { id: 23, color: 'silver', medalText: 'Silver Medal', sport: 'Squash', athlete: 'Dipika Pallikal', img: 'images/Dipika.jpg' },
+      { id: 24, color: 'gold', medalText: 'Gold Medal', sport: 'Weightlifting', athlete: 'Achinta Sheuli', img: 'images/achinta.jpg' },
+      { id: 25, color: 'silver', medalText: 'Silver Medal', sport: 'Weightlifting', athlete: 'Bindyarani Devi', img: 'images/Bindyarani.jpg' },
+      { id: 26, color: 'bronze', medalText: 'Bronze Medal', sport: 'Weightlifting', athlete: 'Gurdeep Singh', img: 'images/gurdeep.jpg' },
+      { id: 27, color: 'gold', medalText: 'Gold Medal', sport: 'Boxing', athlete: 'Nitu Ghanghas', img: 'images/Nitu.webp' },
+      { id: 28, color: 'silver', medalText: 'Silver Medal', sport: 'Boxing', athlete: 'Lovlina Borgohain', img: 'images/Lovlina.jpg' },
+      { id: 29, color: 'bronze', medalText: 'Bronze Medal', sport: 'Boxing', athlete: 'Mohammad Hussamuddin', img: 'images/Mohammed.jpg' },
+      { id: 30, color: 'gold', medalText: 'Gold Medal', sport: 'Table Tennis', athlete: 'Sreeja Akula', img: 'images/Sreeja.webp' },
+      { id: 31, color: 'bronze', medalText: 'Bronze Medal', sport: 'Table Tennis', athlete: 'Harmeet Desai', img: 'images/harmeet.avif' },
+      { id: 32, color: 'silver', medalText: 'Silver Medal', sport: 'Hockey', athlete: 'Men\'s National Team', img: 'images/hockey_men.webp' },
+      { id: 33, color: 'bronze', medalText: 'Bronze Medal', sport: 'Hockey', athlete: 'Women\'s National Team', img: 'images/Hockey.webp' },
+      { id: 34, color: 'bronze', medalText: 'Bronze Medal', sport: 'Athletics', athlete: 'Annu Rani', img: 'images/Annu.avif' },
+      { id: 35, color: 'silver', medalText: 'Silver Medal', sport: 'Athletics', athlete: 'Tejaswin Shankar', img: 'images/Tejaswin.jpg' },
+      { id: 36, color: 'gold', medalText: 'Gold Medal', sport: 'Athletics', athlete: 'Murali Sreeshankar', img: 'images/Murali.jpg' },
+      { id: 37, color: 'silver', medalText: 'Silver Medal', sport: 'Athletics', athlete: 'Eldhose Paul', img: 'images/eldhose.jpg' },
+      { id: 38, color: 'bronze', medalText: 'Bronze Medal', sport: 'Judo', athlete: 'Tulika Maan', img: 'images/Tulika.jpg' },
+      { id: 39, color: 'silver', medalText: 'Silver Medal', sport: 'Judo', athlete: 'Sushila Devi', img: 'images/Sushila.avif' }
+    ];
+
+    const container = document.getElementById('nodes-container');
+    
+    athletesData.forEach((data, index) => {
+      const isLeft = index % 2 === 0;
+      const position = isLeft ? 'left' : 'right';
+      const formattedNum = data.id < 10 ? '0' + data.id : data.id;
+
+      const detailsHTML = `
+        <div class="node-details">
+          <div class="node-number">${formattedNum}</div>
+          <h3>${data.athlete}</h3>
+          <h4>${data.sport}</h4>
+          <div class="medal-tag ${data.color}">
+            <div class="medal-dot"></div> ${data.medalText}
+          </div>
+        </div>
+      `;
+
+      const portraitHTML = `
+        <div class="portrait-wrapper">
+          <img src="${data.img}" alt="${data.athlete}" class="portrait-img" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiBmaWxsPSIjNzQ4Y2UzIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iIzE3MjQzZiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNTAiIHI9IjIwIi8+PHBhdGggZD0iTTMwIDEwMCBjMCAtMjUgMTUgLTQwIDMwIC00MCBTMTAwIDc1IDEwMCAxMDBaIi8+PC9zdmc+'"> 
+        </div>
+      `;
+
+      const nodeContent = isLeft ? `${detailsHTML}${portraitHTML}` : `${portraitHTML}${detailsHTML}`;
+
+      const nodeHTML = `
+        <div class="node-row ${position} hidden-node">
+          ${nodeContent}
+        </div>
+      `;
+      container.innerHTML += nodeHTML;
+    });
+
+    const timeline = document.getElementById('timeline');
+    const fill = document.getElementById('scroll-fill');
+    const nodes = document.querySelectorAll('.hidden-node');
+
+    window.addEventListener('scroll', () => {
+      const rect = timeline.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+      
+      const scrollPercentage = ((viewportHeight / 2) - rect.top) / rect.height;
+      const fillHeight = Math.max(0, Math.min(100, scrollPercentage * 100));
+      fill.style.height = fillHeight + '%';
+
+      nodes.forEach(node => {
+        const nodeRect = node.getBoundingClientRect();
+        if (nodeRect.top < viewportHeight / 2) {
+          node.classList.add('active');
+        } else {
+          node.classList.remove('active');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
